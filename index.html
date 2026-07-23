@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قمّة — منصة التعليم الجامعي</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F1730">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="قمّة">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{
+  --ink:#0F1730; --ink2:#182140; --ink3:#222c52;
+  --cloud:#F5F6FB; --paper:#fff;
+  --orange:#FF6B35; --orange-l:#FF8F66;
+  --teal:#00C2A8; --teal-l:#3DDBC4;
+  --yellow:#FFC93C;
+  --muted:#6b7280; --border:#e3e6f0;
+  --danger:#e5484d; --success:#12b76a;
+  --sw:270px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--cloud);color:var(--ink);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:'Tajawal',sans-serif}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* ══ LANDING ══ */
+#landing{min-height:100vh;display:flex;flex-direction:column}
+.lnav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:var(--ink);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:42px;height:42px;background:conic-gradient(from 200deg,var(--orange),var(--yellow),var(--teal),var(--orange));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:var(--ink);font-family:'Tajawal',sans-serif}
+.logo-text{font-size:21px;font-weight:900;color:#fff;font-family:'Tajawal',sans-serif}
+.logo-sub{font-size:10px;color:var(--teal-l);display:block;margin-top:-3px}
+
+.btn{padding:10px 22px;border-radius:10px;border:none;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;font-weight:700;transition:all .18s;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:active{transform:scale(.96)}
+.btn-ghost{background:transparent;color:#cfd3e6;border:1.5px solid #363f63}.btn-ghost:hover{background:#232c4f;color:#fff}
+.btn-orange{background:linear-gradient(135deg,var(--orange),var(--orange-l));color:#fff}.btn-orange:hover{box-shadow:0 6px 20px rgba(255,107,53,.4);transform:translateY(-1px)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal-l));color:#04231e}.btn-teal:hover{box-shadow:0 6px 20px rgba(0,194,168,.35);transform:translateY(-1px)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--ink2)}
+.btn-danger{background:var(--danger);color:#fff}.btn-danger:hover{background:#c53d41}
+.btn-outline{background:transparent;border:1.5px solid var(--orange);color:var(--orange)}.btn-outline:hover{background:var(--orange);color:#fff}
+.btn-sm{padding:6px 14px;font-size:12px}
+
+.hero{flex:1;background:var(--ink);display:flex;align-items:center;padding:70px 40px;position:relative;overflow:hidden;gap:40px}
+.hero::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(255,107,53,.18),transparent 70%);top:-200px;left:-150px;border-radius:50%}
+.hero::after{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(0,194,168,.14),transparent 70%);bottom:-220px;right:-100px;border-radius:50%}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:48px;max-width:1180px;margin:0 auto;width:100%;position:relative;z-index:2;flex-wrap:wrap}
+.hero-content{max-width:600px}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(0,194,168,.12);color:var(--teal-l);border:1px solid rgba(0,194,168,.3);padding:6px 16px;border-radius:50px;font-size:12px;font-weight:700;margin-bottom:22px}
+.hero h1{font-size:clamp(32px,5.4vw,58px);font-weight:900;color:#fff;line-height:1.12;margin-bottom:18px}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(16px) rotate(-2deg);animation:rise .55s ease forwards}
+.hero h1 .hl{background:linear-gradient(90deg,var(--orange),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes rise{to{opacity:1;transform:translateY(0) rotate(0)}}
+.hero p{font-size:15.5px;color:#9aa3c0;line-height:1.85;margin-bottom:34px;font-weight:400;max-width:480px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* signature: compass ring */
+.compass-wrap{position:relative;width:280px;height:280px;flex-shrink:0}
+.compass-ring{width:100%;height:100%;border-radius:50%;background:conic-gradient(var(--teal) 0deg 60deg,var(--yellow) 60deg 120deg,var(--orange) 120deg 180deg,#3a4270 180deg 360deg);position:relative;animation:spin-in 1.3s cubic-bezier(.2,.7,.3,1);display:flex;align-items:center;justify-content:center}
+@keyframes spin-in{from{transform:rotate(-140deg) scale(.7);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+.compass-core{width:70%;height:70%;background:var(--ink);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.compass-core b{font-size:26px;color:#fff;font-family:'Tajawal',sans-serif}
+.compass-core span{font-size:10px;color:var(--teal-l);margin-top:2px}
+.compass-dot{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:'Tajawal',sans-serif}
+
+.feats{background:var(--paper);padding:64px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;max-width:1180px;margin:0 auto;width:100%}
+.feat{padding:26px 22px;border-radius:16px;border:1.5px solid var(--border);transition:transform .2s,box-shadow .2s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,23,48,.08);border-color:transparent}
+.feat-icon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+.feat:nth-child(1) .feat-icon{background:rgba(255,107,53,.12)}
+.feat:nth-child(2) .feat-icon{background:rgba(0,194,168,.12)}
+.feat:nth-child(3) .feat-icon{background:rgba(255,201,60,.18)}
+.feat:nth-child(4) .feat-icon{background:rgba(15,23,48,.08)}
+.feat h3{font-size:15px;font-weight:800;margin-bottom:6px}
+.feat p{font-size:12px;color:var(--muted);line-height:1.75}
+
+/* ══ MODALS ══ */
+.overlay{display:none;position:fixed;inset:0;background:rgba(9,11,22,.75);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(5px);overflow-y:auto}
+.overlay.on{display:flex}
+.modal{background:var(--paper);border-radius:22px;padding:36px;width:100%;max-width:440px;margin:20px auto;box-shadow:0 30px 90px rgba(0,0,0,.35);animation:pop .22s ease;position:relative}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h2{font-size:21px;font-weight:800;margin-bottom:4px}
+.modal .sub{font-size:12px;color:var(--muted);margin-bottom:24px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#3a3f55}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:11px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;color:var(--ink);background:var(--cloud);outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--orange);background:#fff}
+.fg textarea{resize:vertical;min-height:80px}
+.modal .btn{width:100%;justify-content:center;padding:12px;font-size:14px}
+.mcls{position:absolute;top:14px;left:14px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted)}.mcls:hover{color:var(--ink)}
+.tlink{display:block;text-align:center;margin-top:14px;font-size:12px;color:var(--muted)}
+.tlink a{color:var(--orange);font-weight:700;cursor:pointer}
+
+.lv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.lv-btn{padding:9px 5px;border:2px solid var(--border);border-radius:10px;background:var(--cloud);cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;font-weight:700;color:var(--muted);transition:all .16s;text-align:center}
+.lv-btn:hover{border-color:var(--orange);color:var(--ink)}
+.lv-btn.sel{border-color:var(--orange);background:rgba(255,107,53,.1);color:var(--ink)}
+.sm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+
+/* ══ APP ══ */
+#app{display:none;min-height:100vh}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:var(--sw);background:var(--ink);color:#fff;display:flex;flex-direction:column;position:fixed;right:0;top:0;height:100vh;z-index:50;overflow-y:auto}
+.sb-logo{padding:22px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-user{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--yellow));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--ink);flex-shrink:0;font-family:'Tajawal',sans-serif}
+.ui-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui-role{font-size:11px;color:var(--teal-l);font-weight:500}
+.lchip{display:inline-flex;align-items:center;padding:2px 9px;border-radius:50px;font-size:10px;font-weight:800;background:rgba(255,201,60,.18);color:var(--yellow);margin-top:3px}
+.sb-nav{flex:1;padding:14px 10px}
+.ns{margin-bottom:22px}
+.ns-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#565f89;padding:0 8px;margin-bottom:7px}
+.ni{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:10px;font-size:13px;font-weight:600;color:#9aa3c0;cursor:pointer;transition:all .14s;margin-bottom:2px}
+.ni:hover{background:rgba(255,255,255,.07);color:#fff}
+.ni.on{background:linear-gradient(90deg,rgba(255,107,53,.18),rgba(255,107,53,.03));color:#fff;box-shadow:inset 3px 0 0 var(--orange)}
+.ni .ic{font-size:15px;width:19px;text-align:center}
+.bdg{background:var(--orange);color:#fff;border-radius:50px;padding:1px 7px;font-size:10px;font-weight:800;margin-right:auto}
+.sb-foot{padding:14px 10px;border-top:1px solid rgba(255,255,255,.08)}
+.logout{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:10px;font-size:13px;color:#9aa3c0;cursor:pointer;transition:all .14s;width:100%;background:none;border:none;font-family:'IBM Plex Sans Arabic',sans-serif}
+.logout:hover{background:rgba(229,72,77,.15);color:#f0787b}
+
+.main{flex:1;margin-right:var(--sw);display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:var(--paper);border-bottom:1px solid var(--border);padding:0 20px;height:62px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.topbar h2{font-size:17px;font-weight:800}
+.tba{display:flex;gap:9px;align-items:center}
+.pg{display:none;padding:22px}
+.pg.on{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.menu-btn{display:none;background:none;border:none;cursor:pointer;font-size:26px;padding:4px 8px;color:var(--ink);line-height:1;z-index:60;position:relative}
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:49;backdrop-filter:blur(2px)}
+.sb-overlay.on{display:block}
+
+@media(max-width:768px){
+  .menu-btn{display:block}
+  #sbCloseBtn{display:block !important}
+  .sidebar{transform:translateX(270px);transition:transform .25s ease;box-shadow:none;z-index:200}
+  .sidebar.open{transform:translateX(0);box-shadow:-8px 0 32px rgba(0,0,0,.3)}
+  .sb-overlay{z-index:199}
+  .main{margin-right:0}
+  .pg{padding:16px}
+  .g2{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .cgrid{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+  .topbar{padding:0 14px}
+  .hero-inner{flex-direction:column-reverse;text-align:center}
+  .hero-btns{justify-content:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  table{font-size:11px}
+  th,td{padding:9px 10px}
+}
+
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-bottom:28px}
+.sc{background:var(--paper);border-radius:16px;padding:22px;border:1px solid var(--border);transition:transform .18s}
+.sc:hover{transform:translateY(-3px)}
+.sc-lbl{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:7px}
+.sc-val{font-size:30px;font-weight:900;color:var(--ink);line-height:1;font-family:'Tajawal',sans-serif}
+.sc-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.sc.orange .sc-val{color:var(--orange)}.sc.teal .sc-val{color:var(--teal)}.sc.yellow .sc-val{color:#b8860b}
+
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{background:var(--paper);border-radius:16px;border:1px solid var(--border);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 30px rgba(15,23,48,.1);transform:translateY(-3px)}
+.stripe{height:4px}
+.stripe-teal{background:linear-gradient(90deg,var(--teal),var(--teal-l))}
+.stripe-orange{background:linear-gradient(90deg,var(--orange),var(--orange-l))}
+.stripe-yellow{background:linear-gradient(90deg,var(--yellow),#ffe08a)}
+.stripe-ink{background:linear-gradient(90deg,var(--ink),#3a4270)}
+.stripe-danger{background:linear-gradient(90deg,var(--danger),#f5989b)}
+.ch{padding:18px 18px 14px;display:flex;align-items:flex-start;gap:12px}
+.ci{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ci.teal{background:rgba(0,194,168,.12)}.ci.orange{background:rgba(255,107,53,.12)}
+.ci.yellow{background:rgba(255,201,60,.2)}.ci.danger{background:rgba(229,72,77,.1)}.ci.ink{background:rgba(15,23,48,.08)}
+.ct{font-size:14px;font-weight:800;margin-bottom:3px}
+.cm{font-size:11px;color:var(--muted)}
+.cb{padding:0 18px 16px}
+.cd{font-size:12px;color:#555;line-height:1.7;margin-bottom:12px}
+.ca{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+
+.tw{background:var(--paper);border-radius:16px;border:1px solid var(--border);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{background:var(--cloud);padding:11px 16px;text-align:right;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--border)}
+td{padding:13px 16px;font-size:12px;border-bottom:1px solid rgba(226,229,240,.6);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(245,246,251,.7)}
+.sbdg{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:50px;font-size:11px;font-weight:700}
+.sbdg.approved{background:rgba(18,183,106,.12);color:var(--success)}
+.sbdg.pending{background:rgba(255,201,60,.2);color:#916500}
+.sbdg.rejected{background:rgba(229,72,77,.12);color:var(--danger)}
+.lbdg{display:inline-flex;padding:2px 9px;border-radius:50px;font-size:10px;font-weight:800;background:rgba(255,107,53,.12);color:#c94e1f}
+.sembdg{display:inline-flex;padding:2px 9px;border-radius:50px;font-size:10px;font-weight:800;background:rgba(0,194,168,.12);color:#04796a}
+.tag{background:var(--cloud);border:1px solid var(--border);padding:2px 9px;border-radius:50px;font-size:11px;font-weight:600;color:var(--muted)}
+
+.fbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.sbox{flex:1;min-width:200px;position:relative}
+.sbox input{width:100%;padding:9px 14px 9px 38px;border:1.5px solid var(--border);border-radius:10px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;background:#fff;outline:none;transition:border-color .2s}
+.sbox input:focus{border-color:var(--orange)}
+.sbox::before{content:'🔍';position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px}
+.fsel{padding:9px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;background:#fff;outline:none;cursor:pointer}
+.fsel:focus{border-color:var(--orange)}
+
+.scrd{background:var(--paper);border-radius:16px;border:1px solid var(--border);padding:22px;cursor:pointer;transition:all .2s;overflow:hidden}
+.scrd:hover{box-shadow:0 10px 30px rgba(15,23,48,.1);transform:translateY(-3px);border-color:var(--orange)}
+.scrd .sic{font-size:34px;margin-bottom:10px}
+.scrd h3{font-size:15px;font-weight:800;margin-bottom:5px}
+.scrd p{font-size:11px;color:var(--muted);margin-bottom:14px}
+.sstats{display:flex;gap:14px}
+.sst{text-align:center}
+.sst span{display:block;font-size:17px;font-weight:900;color:var(--orange);font-family:'Tajawal',sans-serif}
+.sst small{font-size:10px;color:var(--muted)}
+
+.rlist{list-style:none}
+.ri{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid rgba(226,229,240,.6);transition:background .14s}
+.ri:last-child{border-bottom:none}
+.ri:hover{background:var(--cloud)}
+.ric{font-size:20px;width:34px;text-align:center;flex-shrink:0}
+.rinfo{flex:1;min-width:0}
+.rname{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsub{font-size:11px;color:var(--muted);margin-top:2px}
+
+.type-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:13px 7px;border:2px solid var(--border);border-radius:12px;cursor:pointer;background:var(--cloud);transition:all .18s;user-select:none}
+.type-tile:hover{border-color:var(--orange);background:rgba(255,107,53,.05)}
+.type-tile.sel{border-color:var(--orange);background:rgba(255,107,53,.12);box-shadow:0 0 0 3px rgba(255,107,53,.15)}
+.dzone{border:2px dashed var(--border);border-radius:14px;padding:32px 20px;text-align:center;cursor:pointer;transition:all .2s;background:#fff}
+.dzone:hover,.dzone.drag{border-color:var(--orange);background:rgba(255,107,53,.04)}
+.dzone.drag{transform:scale(1.01)}
+
+.iform{background:var(--paper);border:1.5px solid var(--border);border-radius:16px;padding:24px;margin-bottom:22px;max-width:640px}
+.iform h3{font-size:15px;font-weight:800;margin-bottom:18px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.tabs{display:flex;gap:3px;background:var(--cloud);border-radius:10px;padding:3px;margin-bottom:20px;border:1px solid var(--border);width:fit-content;flex-wrap:wrap}
+.tab{padding:7px 15px;border-radius:8px;border:none;background:none;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .18s}
+.tab.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.sh h3{font-size:16px;font-weight:800}
+.es{text-align:center;padding:56px 20px;color:var(--muted)}
+.es .ei{font-size:52px;margin-bottom:14px}
+.es h3{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:7px}
+.es p{font-size:12px}
+.back{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);cursor:pointer;margin-bottom:18px;font-weight:600;background:none;border:none;font-family:'IBM Plex Sans Arabic',sans-serif}
+.back:hover{color:var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:768px){.g2{grid-template-columns:1fr}.frow{grid-template-columns:1fr}}
+.alert{padding:12px 16px;border-radius:12px;font-size:12px;margin-bottom:18px;display:flex;align-items:center;gap:9px}
+.aw{background:rgba(255,201,60,.16);color:#916500;border:1px solid rgba(255,201,60,.3)}
+.as{background:rgba(18,183,106,.1);color:#0d7a4c;border:1px solid rgba(18,183,106,.2)}
+.ptag{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:50px;font-size:10px;font-weight:700;background:rgba(255,107,53,.12);color:#c94e1f;margin-bottom:14px}
+
+.toast{position:fixed;top:22px;left:50%;transform:translateX(-50%) translateY(-80px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:50px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s;display:flex;align-items:center;gap:7px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.toast.s{background:var(--success)}.toast.e{background:var(--danger)}
+
+#lov{display:none;position:fixed;inset:0;background:rgba(15,17,30,.78);z-index:9999;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+#lov.on{display:flex}
+.spin{width:44px;height:44px;border:4px solid rgba(255,107,53,.25);border-top-color:var(--orange);border-radius:50%;animation:sp .8s linear infinite;margin-bottom:14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lmsg{color:#fff;font-size:13px;font-weight:700}
+
+#iv{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:9000;align-items:center;justify-content:center;flex-direction:column}
+#iv.on{display:flex}
+</style>
+</head>
+<body>
+
+<!-- ══ LANDING ══ -->
+<div id="landing">
+  <nav class="lnav">
+    <div class="logo">
+      <div class="logo-mark">ق</div>
+      <div><div class="logo-text">قمّة</div><span class="logo-sub">بوّابة التميّز الأكاديمي</span></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn btn-teal" id="installBtn" style="display:none" onclick="installApp()">📲 تثبيت التطبيق</button>
+      <button class="btn btn-ghost" onclick="openM('mLogin')">تسجيل الدخول</button>
+      <button class="btn btn-orange" onclick="openM('mReg')">ابدأ الآن</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">🔥 منصة أكاديمية جديدة كلياً</div>
+        <h1>
+          <span class="w" style="animation-delay:.05s">مسيرتك</span>
+          <span class="w" style="animation-delay:.15s">نحو</span>
+          <span class="w hl" style="animation-delay:.25s">التفوّق</span><br>
+          <span class="w" style="animation-delay:.35s">تبدأ</span>
+          <span class="w" style="animation-delay:.45s">من</span>
+          <span class="w hl" style="animation-delay:.55s">قمّة</span>
+        </h1>
+        <p>محتوى أكاديمي منظَّم حسب مستواك وتخصصك بدقّة — دروس، شروحات مرئية، ملفات، وتمارين، كل ذلك في مكان واحد يواكب سرعتك.</p>
+        <div class="hero-btns">
+          <button class="btn btn-orange" onclick="openM('mReg')">✨ أنشئ حسابك المجاني</button>
+          <button class="btn btn-ghost" onclick="openM('mLogin')">لديّ حساب بالفعل</button>
+        </div>
+      </div>
+      <div class="compass-wrap">
+        <div class="compass-ring">
+          <div class="compass-core"><b>L1→D</b><span>مسارك الأكاديمي</span></div>
+        </div>
+        <div class="compass-dot" style="top:6px;right:110px">L1</div>
+        <div class="compass-dot" style="top:60px;right:10px">L2</div>
+        <div class="compass-dot" style="bottom:60px;right:10px">L3</div>
+        <div class="compass-dot" style="bottom:6px;right:110px">M1</div>
+        <div class="compass-dot" style="bottom:60px;left:10px">M2</div>
+      </div>
+    </div>
+  </section>
+  <div style="background:var(--paper);padding:8px 0">
+    <div class="feats">
+      <div class="feat"><div class="feat-icon">🎯</div><h3>محتوى مخصّص لك</h3><p>بمجرد تسجيل مستواك وتخصصك، تجد موادك فقط — بلا تشتيت ولا فوضى</p></div>
+      <div class="feat"><div class="feat-icon">🎬</div><h3>شروحات مرئية احترافية</h3><p>فيديوهات تفاعلية تُبسّط أصعب المفاهيم وتُرسّخها في الذهن</p></div>
+      <div class="feat"><div class="feat-icon">📄</div><h3>مكتبة وثائق متكاملة</h3><p>ملاحق PDF، صور توضيحية، وتمارين محلولة — كلها في متناول يدك</p></div>
+      <div class="feat"><div class="feat-icon">☁️</div><h3>في كل مكان، في أي وقت</h3><p>منصتك محفوظة على السحابة — افتحها من هاتفك أو حاسوبك متى شئت</p></div>
+    </div>
+  </div>
+  <div style="background:var(--ink);text-align:center;padding:18px;font-size:11px;color:#565f89">© 2026 منصة قمّة — صُنعت لترافقك حتى القمّة</div>
+</div>
+
+<!-- LOGIN -->
+<div class="overlay" id="mLogin">
+  <div class="modal">
+    <button class="mcls" onclick="closeM('mLogin')">✕</button>
+    <h2>أهلاً بعودتك 👋</h2>
+    <p class="sub">سجّل دخولك وتابع من حيث توقفت</p>
+    <div class="fg"><label>البريد الإلكتروني</label><input type="email" id="lEmail" placeholder="example@email.com"></div>
+    <div class="fg"><label>كلمة المرور</label><input type="password" id="lPass" placeholder="••••••••"></div>
+    <button class="btn btn-orange" onclick="doLogin()">دخول</button>
+    <div class="tlink">ليس لديك حساب؟ <a onclick="sw('mLogin','mReg')">إنشاء حساب</a></div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="overlay" id="mReg">
+  <div class="modal" style="max-width:480px">
+    <button class="mcls" onclick="closeM('mReg')">✕</button>
+    <h2>انضم إلى قمّة 🎓</h2>
+    <p class="sub">حسابك بوّابة تفوّقك — إنشاؤه مجاني تماماً</p>
+    <div class="fg"><label>الاسم الكامل</label><input id="rName" placeholder="محمد أحمد"></div>
+    <div class="fg"><label>البريد الإلكتروني</label><input type="email" id="rEmail" placeholder="example@email.com"></div>
+    <div class="fg"><label>كلمة المرور</label><input type="password" id="rPass" placeholder="••••••••"></div>
+    <div class="fg"><label>رقم الهاتف (اختياري)</label><input type="tel" id="rPhone" placeholder="222 000 000"></div>
+    <div class="fg">
+      <label>التخصص</label>
+      <div class="lv-grid" id="specGrid">
+        <button type="button" class="lv-btn" onclick="pickSpec('BA',this)">BA</button>
+        <button type="button" class="lv-btn" onclick="pickSpec('FC',this)">FC</button>
+        <button type="button" class="lv-btn" onclick="pickSpec('GRH',this)">GRH</button>
+      </div>
+      <input type="hidden" id="rSpec">
+    </div>
+    <div class="fg">
+      <label>المستوى الدراسي</label>
+      <input type="hidden" id="rLevel">
+      <div class="lv-grid" id="lvGrid">
+        <button type="button" class="lv-btn" onclick="pickLv('L1',this)">L1</button>
+        <button type="button" class="lv-btn" onclick="pickLv('L2',this)">L2</button>
+        <button type="button" class="lv-btn" onclick="pickLv('L3',this)">L3</button>
+        <button type="button" class="lv-btn" onclick="pickLv('M1',this)">M1</button>
+        <button type="button" class="lv-btn" onclick="pickLv('M2',this)">M2</button>
+        <button type="button" class="lv-btn" onclick="pickLv('D',this)">دكتوراه</button>
+      </div>
+    </div>
+    <div class="fg" id="semGrp" style="display:none">
+      <label>الفصل الدراسي</label>
+      <input type="hidden" id="rSem">
+      <div class="sm-grid" id="smGrid"></div>
+    </div>
+    <button class="btn btn-orange" onclick="doRegister()">إنشاء الحساب</button>
+    <div class="tlink">لديك حساب؟ <a onclick="sw('mReg','mLogin')">تسجيل الدخول</a></div>
+  </div>
+</div>
+
+<!-- FIRST-RUN OWNER SETUP (يظهر مرة واحدة فقط عند أول تشغيل للمنصة) -->
+<div class="overlay" id="mSetup">
+  <div class="modal" style="max-width:460px">
+    <h2>🔐 إعداد حساب المالك</h2>
+    <p class="sub">هذه أول مرة تعمل فيها المنصة. أنشئ بيانات دخول المالك الخاصة بك الآن — لن يطّلع عليها أحد غيرك ولن تُخزَّن في أي كود.</p>
+    <div class="alert aw" style="margin-bottom:18px">⚠️ احفظ هذه البيانات جيداً، فهي الطريقة الوحيدة للدخول كمالك للمنصة.</div>
+    <div class="fg"><label>اسمك</label><input id="setName" placeholder="اسمك الكامل"></div>
+    <div class="fg"><label>البريد الإلكتروني</label><input type="email" id="setEmail" placeholder="example@email.com"></div>
+    <div class="fg"><label>كلمة المرور</label><input type="password" id="setPass" placeholder="8 أحرف على الأقل"></div>
+    <div class="fg"><label>تأكيد كلمة المرور</label><input type="password" id="setPass2" placeholder="أعد كتابة كلمة المرور"></div>
+    <button class="btn btn-teal" onclick="doOwnerSetup()">إنشاء حساب المالك والدخول</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="layout">
+    <div class="sb-overlay" id="sbOverlay" onclick="closeSB()"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-logo">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="logo">
+            <div class="logo-mark">ق</div>
+            <div><div class="logo-text">قمّة</div><span class="logo-sub" style="color:rgba(0,194,168,.6)">بوّابة التميّز الأكاديمي</span></div>
+          </div>
+          <button onclick="closeSB()" style="background:none;border:none;color:#9aa3c0;font-size:22px;cursor:pointer;padding:4px;display:none" id="sbCloseBtn">✕</button>
+        </div>
+      </div>
+      <div class="sb-user">
+        <div class="av" id="sbAv">م</div>
+        <div>
+          <div class="ui-name" id="sbName">المستخدم</div>
+          <div class="ui-role" id="sbRole">طالب</div>
+          <div id="sbLv"></div>
+        </div>
+      </div>
+      <nav class="sb-nav" id="sbNav"></nav>
+      <div class="sb-foot">
+        <button class="logout" onclick="doLogout()"><span>🚪</span> تسجيل الخروج</button>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <h2 id="tbTitle">لوحة التحكم</h2>
+        <div class="tba" id="tbActions"></div>
+        <button class="menu-btn" onclick="toggleSB()" title="القائمة">☰</button>
+      </div>
+      <div id="pgArea" style="flex:1"></div>
+    </main>
+  </div>
+</div>
+
+<!-- Image viewer -->
+<div id="iv">
+  <button onclick="closeIV()" style="position:fixed;top:18px;left:18px;background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer">✕</button>
+  <img id="ivImg" style="max-width:90vw;max-height:82vh;border-radius:10px;object-fit:contain">
+  <div id="ivCap" style="color:#ccc;font-size:12px;margin-top:10px;text-align:center"></div>
+  <div style="display:flex;gap:14px;margin-top:14px">
+    <button onclick="ivNav(-1)" style="background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer">‹</button>
+    <button onclick="ivNav(1)"  style="background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer">›</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="lov"><div class="spin"></div><div class="lmsg" id="lmsg"></div></div>
+
+<script type="module">
+// ══════════════════════════════════════════
+//  FIREBASE — نفس مشروع الملف المرجعي (غيّره لمشروعك الخاص إن رغبت)
+// ══════════════════════════════════════════
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+  collection, getDocs, onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyBQLYMci9arI6smy_Rz3HTxJcaLIcHfMWA",
+  authDomain: "nukhba-f4893.firebaseapp.com",
+  projectId: "nukhba-f4893",
+  storageBucket: "nukhba-f4893.firebasestorage.app",
+  messagingSenderId: "45202308690",
+  appId: "1:45202308690:web:9713a80ee83f1651bc298b"
+});
+const db = getFirestore(app);
+// مساحة أسماء مستقلة كي لا تتعارض بيانات "قمّة" مع أي مشروع سابق على نفس القاعدة
+const NS = 'qimma_';
+const col = c => NS + c;
+
+const LEVELS = {
+  L1:{sems:['S1','S2']}, L2:{sems:['S3','S4']}, L3:{sems:['S5','S6']},
+  M1:{sems:['S7','S8']}, M2:{sems:['S9','S10']}, D:{sems:['S1','S2','S3','S4']}
+};
+const TICONS = {pdf:'📄',video:'🎬',image:'🖼',exercise:'✏️',other:'📎'};
+
+let DB = {users:[],subjects:[],resources:[],announcements:[],settings:{launched:false}};
+let CU = null;
+let _page = null, _data = null;
+let _unsubs = [];
+let _upData = {type:'',url:'',name:''};
+let _ivImgs = [], _ivIdx = 0;
+let _sf = {level:'',sem:''};
+
+async function fall(c){ const s=await getDocs(collection(db,col(c))); return s.docs.map(d=>({id:d.id,...d.data()})); }
+async function fset(c,id,data){ await setDoc(doc(db,col(c),id),data,{merge:true}); }
+async function fupd(c,id,data){ await updateDoc(doc(db,col(c),id),data); }
+async function fdel(c,id){ await deleteDoc(doc(db,col(c),id)); }
+
+function startListeners(){
+  _unsubs.forEach(u=>u()); _unsubs=[];
+  ['subjects','resources','announcements','users'].forEach(c=>{
+    _unsubs.push(onSnapshot(collection(db,col(c)), snap=>{
+      DB[c] = snap.docs.map(d=>({id:d.id,...d.data()}));
+      if(_page) reRender(c);
+    }));
+  });
+}
+const _colPages = {
+  subjects:['ownerSubjects','ownerResources','ownerDash','studentSubjects'],
+  resources:['ownerResources','studentSubjectView','studentSubjects','ownerDash'],
+  announcements:['ownerAnn','studentAnn','ownerDash'],
+  users:['ownerStudents','ownerDash']
+};
+function reRender(c){ if((_colPages[c]||[]).includes(_page)) nav(_page,_data); }
+
+function ld(msg='جاري التحميل...'){ document.getElementById('lmsg').textContent=msg; document.getElementById('lov').classList.add('on'); }
+function uld(){ document.getElementById('lov').classList.remove('on'); }
+function toast(msg,t=''){
+  const el=document.getElementById('toast');
+  el.textContent=(t==='s'?'✅ ':t==='e'?'❌ ':'ℹ️ ')+msg;
+  el.className='toast on '+(t==='s'?'s':t==='e'?'e':'');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),3200);
+}
+
+async function forceDownload(url, filename, btn){
+  const orig = btn ? btn.innerHTML : null;
+  if(btn){ btn.innerHTML='⏳ ...'; btn.disabled=true; }
+  try{
+    const res = await fetch(url, { mode:'cors' });
+    if(!res.ok) throw new Error('bad response');
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl; a.download = filename || 'ملف';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(blobUrl), 4000);
+    toast('جاري تحميل الملف','s');
+  }catch(e){
+    window.open(url, '_blank');
+    toast('📌 إذا فُتح الملف بدل تحميله: اضغط عليه مطوّلًا ثم اختر "حفظ"','s');
+  }finally{ if(btn){ btn.innerHTML=orig; btn.disabled=false; } }
+}
+
+function openM(id){ document.getElementById(id).classList.add('on'); }
+function closeM(id){ document.getElementById(id).classList.remove('on'); }
+function sw(a,b){ closeM(a); openM(b); }
+document.querySelectorAll('.overlay').forEach(o=>
+  o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('on'); })
+);
+
+function pickLv(lv, btn){
+  document.querySelectorAll('#lvGrid .lv-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('rLevel').value=lv;
+  const sg=document.getElementById('semGrp'), sm=document.getElementById('smGrid');
+  sg.style.display='block';
+  document.getElementById('rSem').value='';
+  sm.innerHTML=LEVELS[lv].sems.map(s=>`<button type="button" class="lv-btn" onclick="pickSm('${s}',this)">${s}</button>`).join('');
+}
+function pickSm(s,btn){
+  document.querySelectorAll('#smGrid .lv-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('rSem').value=s;
+}
+function pickSpec(sp,el){
+  document.querySelectorAll('#specGrid .lv-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('rSpec').value=sp;
+}
+
+async function doLogin(){
+  const email=document.getElementById('lEmail').value.trim();
+  const pass=document.getElementById('lPass').value;
+  ld('جاري التحقق...');
+  try{
+    await loadAll();
+    const u=DB.users.find(u=>u.email===email&&u.pass===pass);
+    if(!u){ uld(); return toast('البريد أو كلمة المرور غير صحيحة','e'); }
+    CU=u; localStorage.setItem('qm_sid',u.id);
+    closeM('mLogin'); uld(); initApp();
+  }catch(e){ uld(); toast('خطأ: '+e.message,'e'); }
+}
+async function doRegister(){
+  const name=document.getElementById('rName').value.trim();
+  const email=document.getElementById('rEmail').value.trim();
+  const pass=document.getElementById('rPass').value;
+  const phone=document.getElementById('rPhone').value.trim();
+  const spec=document.getElementById('rSpec').value;
+  const level=document.getElementById('rLevel').value;
+  const sem=document.getElementById('rSem').value;
+  if(!name||!email||!pass) return toast('يرجى ملء جميع الحقول','e');
+  if(!spec) return toast('يرجى اختيار التخصص','e');
+  if(!level) return toast('يرجى اختيار المستوى','e');
+  if(!sem)   return toast('يرجى اختيار الفصل','e');
+  await loadAll();
+  if(DB.users.find(u=>u.email===email)) return toast('هذا البريد مسجّل مسبقاً','e');
+  ld('جاري إنشاء الحساب...');
+  try{
+    const id='u'+Date.now();
+    const nu={id,name,email,pass,phone,spec,level,semester:sem,role:'student',status:'approved',createdAt:Date.now()};
+    await fset('users',id,nu);
+    DB.users.push(nu); CU=nu;
+    localStorage.setItem('qm_sid',id);
+    closeM('mReg'); uld(); toast('مرحباً بك في قمّة — طريقك للتفوق بدأ الآن 🎓','s'); initApp();
+  }catch(e){ uld(); toast('فشل: '+e.message,'e'); }
+}
+function doLogout(){
+  _unsubs.forEach(u=>u()); _unsubs=[];
+  CU=null; localStorage.removeItem('qm_sid');
+  document.getElementById('app').style.display='none';
+  document.getElementById('landing').style.display='flex';
+  closeSB();
+  toast('تم تسجيل الخروج');
+}
+
+async function loadAll(){
+  const [users,subjects,resources,announcements]=await Promise.all([
+    fall('users'),fall('subjects'),fall('resources'),fall('announcements')
+  ]);
+  const sd=await getDoc(doc(db,col('settings'),'platform'));
+  const settings=sd.exists()?sd.data():{launched:false};
+  DB={users,subjects,resources,announcements,settings};
+}
+
+// ══════════════════════════════════════════
+//  APP INIT / SIDEBAR
+// ══════════════════════════════════════════
+async function initApp(){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('app').style.display='block';
+  ld('جاري تحميل بياناتك...');
+  await loadAll(); startListeners();
+  buildSidebar();
+  uld();
+  nav(CU.role==='owner'?'ownerDash':'studentDash');
+}
+function buildSidebar(){
+  document.getElementById('sbAv').textContent=(CU.name||'?')[0].toUpperCase();
+  document.getElementById('sbName').textContent=CU.name;
+  document.getElementById('sbRole').textContent=CU.role==='owner'?'المالك':'طالب';
+  document.getElementById('sbLv').innerHTML=CU.role==='owner'?'':`<span class="lchip">${CU.level} · ${CU.semester}</span>`;
+  const nav_=document.getElementById('sbNav');
+  if(CU.role==='owner'){
+    nav_.innerHTML=`
+      <div class="ns"><div class="ns-title">الإدارة</div>
+        <div class="ni" data-p="ownerDash" onclick="nav('ownerDash')"><span class="ic">📊</span> لوحة التحكم</div>
+        <div class="ni" data-p="ownerStudents" onclick="nav('ownerStudents')"><span class="ic">👥</span> الطلاب</div>
+        <div class="ni" data-p="ownerSubjects" onclick="nav('ownerSubjects')"><span class="ic">📚</span> المواد</div>
+        <div class="ni" data-p="ownerResources" onclick="nav('ownerResources')"><span class="ic">🗂</span> الموارد</div>
+        <div class="ni" data-p="ownerAnn" onclick="nav('ownerAnn')"><span class="ic">📢</span> الإعلانات</div>
+        <div class="ni" data-p="ownerSettings" onclick="nav('ownerSettings')"><span class="ic">⚙️</span> الإعدادات</div>
+      </div>`;
+  }else{
+    nav_.innerHTML=`
+      <div class="ns"><div class="ns-title">التعلّم</div>
+        <div class="ni" data-p="studentDash" onclick="nav('studentDash')"><span class="ic">🏠</span> الرئيسية</div>
+        <div class="ni" data-p="studentSubjects" onclick="nav('studentSubjects')"><span class="ic">📚</span> موادي</div>
+        <div class="ni" data-p="studentAnn" onclick="nav('studentAnn')"><span class="ic">📢</span> الإعلانات</div>
+        <div class="ni" data-p="studentProfile" onclick="nav('studentProfile')"><span class="ic">👤</span> حسابي</div>
+      </div>`;
+  }
+}
+function setActive(p){ document.querySelectorAll('.ni').forEach(n=>n.classList.toggle('on',n.dataset.p===p)); }
+function toggleSB(){ document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sbOverlay').classList.toggle('on'); }
+function closeSB(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('sbOverlay').classList.remove('on'); }
+
+// ══════════════════════════════════════════
+//  ROUTER
+// ══════════════════════════════════════════
+const TITLES = {
+  ownerDash:'لوحة التحكم', ownerStudents:'إدارة الطلاب', ownerSubjects:'إدارة المواد',
+  ownerResources:'إدارة الموارد', ownerAnn:'الإعلانات', ownerSettings:'الإعدادات',
+  studentDash:'الرئيسية', studentSubjects:'موادي', studentSubjectView:'تفاصيل المادة',
+  studentAnn:'الإعلانات', studentProfile:'حسابي'
+};
+function nav(p,data){
+  _page=p; _data=data;
+  document.getElementById('tbTitle').textContent=TITLES[p]||'';
+  document.getElementById('tbActions').innerHTML='';
+  setActive(p);
+  document.querySelectorAll('.pg').forEach(e=>e.remove());
+  const area=document.getElementById('pgArea');
+  const div=document.createElement('div'); div.className='pg on'; div.id='pg_'+p;
+  area.innerHTML=''; area.appendChild(div);
+  const renderers={
+    ownerDash:rOwnerDash, ownerStudents:rOwnerStudents, ownerSubjects:rOwnerSubjects,
+    ownerResources:rOwnerResources, ownerAnn:rOwnerAnn, ownerSettings:rOwnerSettings,
+    studentDash:rStudentDash, studentSubjects:rStudentSubjects, studentSubjectView:rStudentSubjectView,
+    studentAnn:rStudentAnn, studentProfile:rStudentProfile
+  };
+  (renderers[p]||(()=>{div.innerHTML='<div class="es"><div class="ei">🚧</div><h3>قريباً</h3></div>'}))(div,data);
+  closeSB();
+}
+
+// ══════════════════════════════════════════
+//  OWNER: DASHBOARD
+// ══════════════════════════════════════════
+function rOwnerDash(el){
+  const students=DB.users.filter(u=>u.role==='student');
+  el.innerHTML=`
+    <div class="sgrid">
+      <div class="sc orange"><div class="sc-lbl">إجمالي الطلاب</div><div class="sc-val">${students.length}</div><div class="sc-sub">حساب مسجّل</div></div>
+      <div class="sc teal"><div class="sc-lbl">المواد الدراسية</div><div class="sc-val">${DB.subjects.length}</div><div class="sc-sub">مادة منشورة</div></div>
+      <div class="sc yellow"><div class="sc-lbl">الموارد التعليمية</div><div class="sc-val">${DB.resources.length}</div><div class="sc-sub">ملف ومصدر</div></div>
+      <div class="sc"><div class="sc-lbl">الإعلانات</div><div class="sc-val">${DB.announcements.length}</div><div class="sc-sub">إعلان نشط</div></div>
+    </div>
+    <div class="sh"><h3>آخر الطلاب المنضمّين</h3></div>
+    <div class="tw"><table><thead><tr><th>الاسم</th><th>التخصص</th><th>المستوى</th><th>الحالة</th></tr></thead><tbody>
+      ${students.slice(-6).reverse().map(s=>`<tr><td>${s.name}</td><td><span class="tag">${s.spec}</span></td><td><span class="lbdg">${s.level}</span></td><td><span class="sbdg approved">مفعّل</span></td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا يوجد طلاب بعد</td></tr>'}
+    </tbody></table></div>`;
+}
+
+// ══════════════════════════════════════════
+//  OWNER: STUDENTS
+// ══════════════════════════════════════════
+function rOwnerStudents(el){
+  const render=()=>{
+    const q=(document.getElementById('stuQ')?.value||'').toLowerCase();
+    const lv=document.getElementById('stuLv')?.value||'';
+    let list=DB.users.filter(u=>u.role==='student');
+    if(q) list=list.filter(u=>u.name.toLowerCase().includes(q)||u.email.toLowerCase().includes(q));
+    if(lv) list=list.filter(u=>u.level===lv);
+    document.getElementById('stuBody').innerHTML=list.map(s=>`
+      <tr><td>${s.name}</td><td>${s.email}</td><td><span class="tag">${s.spec}</span></td>
+      <td><span class="lbdg">${s.level}</span> <span class="sembdg">${s.semester}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="delStudent('${s.id}')">حذف</button></td></tr>`
+    ).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:30px">لا نتائج</td></tr>';
+  };
+  el.innerHTML=`
+    <div class="fbar">
+      <div class="sbox"><input id="stuQ" placeholder="ابحث بالاسم أو البريد..." oninput="filtStu()"></div>
+      <select class="fsel" id="stuLv" onchange="filtStu()"><option value="">كل المستويات</option>${Object.keys(LEVELS).map(l=>`<option value="${l}">${l}</option>`).join('')}</select>
+    </div>
+    <div class="tw"><table><thead><tr><th>الاسم</th><th>البريد</th><th>التخصص</th><th>المستوى/الفصل</th><th></th></tr></thead><tbody id="stuBody"></tbody></table></div>`;
+  window.filtStu=render; render();
+}
+async function delStudent(id){
+  if(!confirm('هل أنت متأكد من حذف هذا الطالب؟')) return;
+  ld('جاري الحذف...'); try{ await fdel('users',id); toast('تم حذف الطالب','s'); }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+
+// ══════════════════════════════════════════
+//  OWNER: SUBJECTS
+// ══════════════════════════════════════════
+function rOwnerSubjects(el){
+  el.innerHTML=`
+    <div class="sh"><h3>المواد الدراسية</h3><button class="btn btn-orange btn-sm" onclick="showSubForm()">+ إضافة مادة</button></div>
+    <div id="subFormBox"></div>
+    <div class="cgrid" id="subGrid"></div>`;
+  renderSubGrid();
+}
+function renderSubGrid(){
+  const grid=document.getElementById('subGrid'); if(!grid) return;
+  grid.innerHTML=DB.subjects.map(s=>`
+    <div class="card"><div class="stripe stripe-orange"></div>
+      <div class="ch"><div class="ci orange">📘</div><div><div class="ct">${s.name}</div><div class="cm">${s.spec} · <span class="lbdg">${s.level}</span> · ${s.semester}</div></div></div>
+      <div class="cb"><div class="cd">${s.desc||''}</div>
+        <div class="ca"><button class="btn btn-danger btn-sm" onclick="delSub('${s.id}')">حذف</button></div>
+      </div></div>`).join('')||'<div class="es"><div class="ei">📚</div><h3>لا توجد مواد بعد</h3><p>أضف أول مادة دراسية للطلاب</p></div>';
+}
+function showSubForm(){
+  document.getElementById('subFormBox').innerHTML=`
+    <div class="iform">
+      <h3>مادة جديدة</h3>
+      <div class="fg"><label>اسم المادة</label><input id="sName"></div>
+      <div class="fg"><label>الوصف</label><textarea id="sDesc"></textarea></div>
+      <div class="frow">
+        <div class="fg"><label>التخصص</label><select id="sSpec"><option value="BA">BA</option><option value="FC">FC</option><option value="GRH">GRH</option></select></div>
+        <div class="fg"><label>المستوى</label><select id="sLevel" onchange="updSmOpts()">${Object.keys(LEVELS).map(l=>`<option value="${l}">${l}</option>`).join('')}</select></div>
+      </div>
+      <div class="fg"><label>الفصل</label><select id="sSem"></select></div>
+      <button class="btn btn-orange" onclick="addSub()">حفظ المادة</button>
+    </div>`;
+  updSmOpts();
+}
+function updSmOpts(){
+  const lv=document.getElementById('sLevel').value;
+  document.getElementById('sSem').innerHTML=LEVELS[lv].sems.map(s=>`<option value="${s}">${s}</option>`).join('');
+}
+async function addSub(){
+  const name=document.getElementById('sName').value.trim();
+  if(!name) return toast('اكتب اسم المادة','e');
+  const nu={name,desc:document.getElementById('sDesc').value.trim(),spec:document.getElementById('sSpec').value,level:document.getElementById('sLevel').value,semester:document.getElementById('sSem').value,createdAt:Date.now()};
+  ld('جاري الحفظ...'); try{ const id='s'+Date.now(); await fset('subjects',id,nu); toast('تمت إضافة المادة','s'); document.getElementById('subFormBox').innerHTML=''; }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+async function delSub(id){
+  if(!confirm('حذف هذه المادة؟')) return;
+  ld('جاري الحذف...'); try{ await fdel('subjects',id); toast('تم الحذف','s'); }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+function filtSub(){ /* placeholder for future search */ }
+
+// ══════════════════════════════════════════
+//  OWNER: RESOURCES
+// ══════════════════════════════════════════
+function rOwnerResources(el){
+  el.innerHTML=`
+    <div class="sh"><h3>الموارد التعليمية</h3><button class="btn btn-orange btn-sm" onclick="showResForm()">+ إضافة مورد</button></div>
+    <div id="resFormBox"></div>
+    <div class="tw"><table><thead><tr><th>العنوان</th><th>المادة</th><th>النوع</th><th></th></tr></thead><tbody id="resBody"></tbody></table></div>`;
+  renderResTable();
+}
+function renderResTable(){
+  const tb=document.getElementById('resBody'); if(!tb) return;
+  tb.innerHTML=DB.resources.map(r=>{
+    const subj=DB.subjects.find(s=>s.id===r.subjectId);
+    return `<tr><td>${TICONS[r.type]||'📎'} ${r.title}</td><td>${subj?subj.name:'—'}</td><td><span class="tag">${r.type}</span></td><td><button class="btn btn-danger btn-sm" onclick="delRes('${r.id}')">حذف</button></td></tr>`;
+  }).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:30px">لا توجد موارد بعد</td></tr>';
+}
+function showResForm(){
+  document.getElementById('resFormBox').innerHTML=`
+    <div class="iform">
+      <h3>مورد جديد</h3>
+      <div class="fg"><label>المادة</label><select id="rSubj">${DB.subjects.map(s=>`<option value="${s.id}">${s.name} (${s.level}/${s.semester})</option>`).join('')||'<option value="">لا توجد مواد — أضف مادة أولاً</option>'}</select></div>
+      <div class="fg"><label>عنوان المورد</label><input id="rTitle"></div>
+      <div class="fg"><label>النوع</label>
+        <div class="lv-grid" style="grid-template-columns:repeat(5,1fr)">
+          <div class="type-tile" data-t="pdf" onclick="pickType('pdf',this)">📄<small>PDF</small></div>
+          <div class="type-tile" data-t="video" onclick="pickType('video',this)">🎬<small>فيديو</small></div>
+          <div class="type-tile" data-t="image" onclick="pickType('image',this)">🖼<small>صورة</small></div>
+          <div class="type-tile" data-t="exercise" onclick="pickType('exercise',this)">✏️<small>تمرين</small></div>
+          <div class="type-tile" data-t="other" onclick="pickType('other',this)">📎<small>أخرى</small></div>
+        </div>
+        <input type="hidden" id="rType" value="pdf">
+      </div>
+      <div class="fg"><label>رابط المورد (فيديو يوتيوب / رابط ملف)</label><input id="rUrl" placeholder="https://..."></div>
+      <button class="btn btn-orange" onclick="addRes()">حفظ المورد</button>
+    </div>`;
+  document.querySelector('.type-tile[data-t="pdf"]').classList.add('sel');
+}
+function pickType(t,el){ document.querySelectorAll('.type-tile').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); document.getElementById('rType').value=t; }
+function prevVid(){ /* reserved */ }
+async function addRes(){
+  const title=document.getElementById('rTitle').value.trim();
+  const subjectId=document.getElementById('rSubj').value;
+  const url=document.getElementById('rUrl').value.trim();
+  const type=document.getElementById('rType').value;
+  if(!title||!url) return toast('املأ العنوان والرابط','e');
+  if(!subjectId) return toast('أضف مادة أولاً','e');
+  ld('جاري الحفظ...'); try{ const id='r'+Date.now(); await fset('resources',id,{title,subjectId,url,type,createdAt:Date.now()}); toast('تمت إضافة المورد','s'); document.getElementById('resFormBox').innerHTML=''; }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+async function delRes(id){
+  if(!confirm('حذف هذا المورد؟')) return;
+  ld('جاري الحذف...'); try{ await fdel('resources',id); toast('تم الحذف','s'); }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+function filtRes(){}
+
+// ══════════════════════════════════════════
+//  OWNER: ANNOUNCEMENTS
+// ══════════════════════════════════════════
+function rOwnerAnn(el){
+  el.innerHTML=`
+    <div class="sh"><h3>الإعلانات</h3><button class="btn btn-orange btn-sm" onclick="showAnnForm()">+ إعلان جديد</button></div>
+    <div id="annFormBox"></div>
+    <div class="cgrid" id="annGrid"></div>`;
+  renderAnnGrid();
+}
+function renderAnnGrid(){
+  const grid=document.getElementById('annGrid'); if(!grid) return;
+  grid.innerHTML=DB.announcements.slice().reverse().map(a=>`
+    <div class="card"><div class="stripe stripe-teal"></div>
+      <div class="ch"><div class="ci teal">📢</div><div><div class="ct">${a.title}</div><div class="cm">${new Date(a.createdAt).toLocaleDateString('ar')}</div></div></div>
+      <div class="cb"><div class="cd">${a.body}</div><div class="ca"><button class="btn btn-danger btn-sm" onclick="delAnn('${a.id}')">حذف</button></div></div>
+    </div>`).join('')||'<div class="es"><div class="ei">📢</div><h3>لا توجد إعلانات</h3></div>';
+}
+function showAnnForm(){
+  document.getElementById('annFormBox').innerHTML=`
+    <div class="iform">
+      <h3>إعلان جديد</h3>
+      <div class="fg"><label>العنوان</label><input id="aTitle"></div>
+      <div class="fg"><label>النص</label><textarea id="aBody"></textarea></div>
+      <button class="btn btn-orange" onclick="addAnn()">نشر الإعلان</button>
+    </div>`;
+}
+async function addAnn(){
+  const title=document.getElementById('aTitle').value.trim();
+  const body=document.getElementById('aBody').value.trim();
+  if(!title||!body) return toast('املأ العنوان والنص','e');
+  ld('جاري النشر...'); try{ const id='a'+Date.now(); await fset('announcements',id,{title,body,createdAt:Date.now()}); toast('تم نشر الإعلان','s'); document.getElementById('annFormBox').innerHTML=''; }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+async function delAnn(id){
+  if(!confirm('حذف هذا الإعلان؟')) return;
+  ld('جاري الحذف...'); try{ await fdel('announcements',id); toast('تم الحذف','s'); }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+
+// ══════════════════════════════════════════
+//  OWNER: SETTINGS
+// ══════════════════════════════════════════
+function rOwnerSettings(el){
+  const launched=DB.settings.launched;
+  const owners=DB.users.filter(u=>u.role==='owner');
+  el.innerHTML=`
+    <div class="g2">
+      <div class="iform">
+        <h3>حالة المنصة</h3>
+        <div class="alert ${launched?'as':'aw'}">${launched?'✅ المنصة منشورة ومتاحة للطلاب':'⚠️ المنصة غير منشورة بعد'}</div>
+        <button class="btn ${launched?'btn-danger':'btn-teal'}" onclick="toggleLaunch()">${launched?'إيقاف النشر':'نشر المنصة الآن'}</button>
+      </div>
+      <div class="iform">
+        <h3>بياناتك الشخصية</h3>
+        <div class="fg"><label>البريد الإلكتروني</label><input id="ownEmail" value="${CU.email}"></div>
+        <div class="fg"><label>كلمة مرور جديدة (اتركها فارغة لعدم التغيير)</label><input type="password" id="ownPass" placeholder="••••••••"></div>
+        <button class="btn btn-orange" onclick="saveOwnerCreds()">حفظ التغييرات</button>
+      </div>
+    </div>
+    <div class="sh" style="margin-top:24px"><h3>👥 الأشخاص المخوّلون بالإدارة</h3><button class="btn btn-orange btn-sm" onclick="showAdminForm()">+ إضافة مسؤول</button></div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:16px">كل مسؤول يقدر يسجّل دخول من هاتفه أو جهازه الخاص، ويرفع مواد وموارد بنفس الوقت مع الباقي — التحديثات تتزامن فوراً بين الجميع.</p>
+    <div id="adminFormBox"></div>
+    <div class="tw"><table><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th></th></tr></thead><tbody>
+      ${owners.map(o=>`<tr><td>${o.name}${o.id===CU.id?' <span class="tag">أنت</span>':''}</td><td>${o.email}</td>
+        <td>${o.id===CU.id?'':`<button class="btn btn-danger btn-sm" onclick="delAdmin('${o.id}')">حذف</button>`}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+function showAdminForm(){
+  document.getElementById('adminFormBox').innerHTML=`
+    <div class="iform">
+      <h3>مسؤول جديد</h3>
+      <div class="fg"><label>الاسم الكامل</label><input id="adName" placeholder="اسم المسؤول"></div>
+      <div class="fg"><label>البريد الإلكتروني</label><input type="email" id="adEmail" placeholder="example@email.com"></div>
+      <div class="fg"><label>كلمة المرور</label><input type="password" id="adPass" placeholder="8 أحرف على الأقل"></div>
+      <button class="btn btn-orange" onclick="addAdmin()">إضافة المسؤول</button>
+    </div>`;
+}
+async function addAdmin(){
+  const name=document.getElementById('adName').value.trim();
+  const email=document.getElementById('adEmail').value.trim();
+  const pass=document.getElementById('adPass').value;
+  if(!name||!email||!pass) return toast('يرجى ملء جميع الحقول','e');
+  if(pass.length<8) return toast('كلمة المرور يجب أن تكون 8 أحرف على الأقل','e');
+  await loadAll();
+  if(DB.users.find(u=>u.email===email)) return toast('هذا البريد مستخدم مسبقاً','e');
+  ld('جاري الإضافة...');
+  try{
+    const id='owner_'+Date.now();
+    await fset('users',id,{id,name,email,pass,role:'owner',status:'approved',phone:'',level:'',semester:'',createdAt:Date.now()});
+    toast('تمت إضافة المسؤول — يقدر يسجّل دخول الآن من جهازه','s');
+    nav('ownerSettings');
+  }catch(e){ toast('فشل: '+e.message,'e'); }
+  uld();
+}
+async function delAdmin(id){
+  const owners=DB.users.filter(u=>u.role==='owner');
+  if(owners.length<=1) return toast('لا يمكن حذف آخر مسؤول في المنصة','e');
+  if(!confirm('هل أنت متأكد من إلغاء صلاحيات هذا المسؤول؟')) return;
+  ld('جاري الحذف...'); try{ await fdel('users',id); toast('تم إلغاء صلاحيات المسؤول','s'); }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+async function toggleLaunch(){
+  ld('جاري التحديث...'); try{ await fset('settings','platform',{launched:!DB.settings.launched}); DB.settings.launched=!DB.settings.launched; toast('تم التحديث','s'); nav('ownerSettings'); }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+async function saveOwnerCreds(){
+  const email=document.getElementById('ownEmail').value.trim();
+  const pass=document.getElementById('ownPass').value;
+  const patch={email}; if(pass) patch.pass=pass;
+  ld('جاري الحفظ...'); try{ await fupd('users',CU.id,patch); Object.assign(CU,patch); toast('تم حفظ البيانات','s'); }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+
+// ══════════════════════════════════════════
+//  STUDENT: DASHBOARD
+// ══════════════════════════════════════════
+function rStudentDash(el){
+  const mySubs=DB.subjects.filter(s=>s.spec===CU.spec&&s.level===CU.level&&s.semester===CU.semester);
+  const myRes=DB.resources.filter(r=>mySubs.some(s=>s.id===r.subjectId));
+  const lastAnn=DB.announcements.slice(-3).reverse();
+  el.innerHTML=`
+    <div class="sgrid">
+      <div class="sc orange"><div class="sc-lbl">موادي</div><div class="sc-val">${mySubs.length}</div></div>
+      <div class="sc teal"><div class="sc-lbl">الموارد المتاحة</div><div class="sc-val">${myRes.length}</div></div>
+      <div class="sc yellow"><div class="sc-lbl">مستواك</div><div class="sc-val">${CU.level}</div><div class="sc-sub">${CU.semester}</div></div>
+    </div>
+    <div class="sh"><h3>آخر الإعلانات</h3></div>
+    <div class="cgrid">${lastAnn.map(a=>`<div class="card"><div class="stripe stripe-yellow"></div><div class="ch"><div class="ci yellow">📢</div><div><div class="ct">${a.title}</div><div class="cm">${new Date(a.createdAt).toLocaleDateString('ar')}</div></div></div><div class="cb"><div class="cd">${a.body}</div></div></div>`).join('')||'<div class="es"><div class="ei">📢</div><h3>لا إعلانات حالياً</h3></div>'}</div>`;
+}
+
+// ══════════════════════════════════════════
+//  STUDENT: SUBJECTS
+// ══════════════════════════════════════════
+function rStudentSubjects(el){
+  const mySubs=DB.subjects.filter(s=>s.spec===CU.spec&&s.level===CU.level&&s.semester===CU.semester);
+  el.innerHTML=`<div class="cgrid">${mySubs.map(s=>{
+    const cnt=DB.resources.filter(r=>r.subjectId===s.id).length;
+    return `<div class="scrd" onclick="nav('studentSubjectView',{subjectId:'${s.id}'})">
+      <div class="sic">📘</div><h3>${s.name}</h3><p>${s.desc||''}</p>
+      <div class="sstats"><div class="sst"><span>${cnt}</span><small>مورد</small></div></div>
+    </div>`;
+  }).join('')||'<div class="es"><div class="ei">📚</div><h3>لا توجد مواد لمستواك بعد</h3><p>سيتم إضافة المواد قريباً</p></div>'}</div>`;
+}
+function rStudentSubjectView(el,data){
+  const subj=DB.subjects.find(s=>s.id===data.subjectId);
+  const res=DB.resources.filter(r=>r.subjectId===data.subjectId);
+  _ivImgs=res.filter(r=>r.type==='image').map(r=>({url:r.url,title:r.title,desc:''}));
+  el.innerHTML=`
+    <button class="back" onclick="nav('studentSubjects')">→ رجوع لموادي</button>
+    <h3 style="margin-bottom:14px">${subj?subj.name:''}</h3>
+    <div class="tw"><ul class="rlist">${res.map(r=>{
+      const idx=_ivImgs.findIndex(i=>i.url===r.url);
+      const action=r.type==='image'?`onclick="openIV(${idx})"`:`onclick="forceDownload('${r.url}','${r.title}',this)"`;
+      return `<li class="ri" style="cursor:pointer" ${r.type!=='video'?action:''}>
+        <div class="ric">${TICONS[r.type]||'📎'}</div>
+        <div class="rinfo"><div class="rname">${r.title}</div><div class="rsub">${r.type}</div></div>
+        ${r.type==='video'?`<a class="btn btn-outline btn-sm" href="${r.url}" target="_blank">مشاهدة</a>`:''}
+      </li>`;
+    }).join('')||'<li class="ri"><div class="es" style="width:100%"><div class="ei">🗂</div><h3>لا موارد بعد</h3></div></li>'}</ul></div>`;
+}
+
+// ══════════════════════════════════════════
+//  STUDENT: ANNOUNCEMENTS
+// ══════════════════════════════════════════
+function rStudentAnn(el){
+  el.innerHTML=`<div class="cgrid">${DB.announcements.slice().reverse().map(a=>`
+    <div class="card"><div class="stripe stripe-yellow"></div>
+      <div class="ch"><div class="ci yellow">📢</div><div><div class="ct">${a.title}</div><div class="cm">${new Date(a.createdAt).toLocaleDateString('ar')}</div></div></div>
+      <div class="cb"><div class="cd">${a.body}</div></div>
+    </div>`).join('')||'<div class="es"><div class="ei">📢</div><h3>لا توجد إعلانات</h3></div>'}</div>`;
+}
+
+// ══════════════════════════════════════════
+//  STUDENT: PROFILE
+// ══════════════════════════════════════════
+function rStudentProfile(el){
+  const u=CU;
+  el.innerHTML=`
+    <div class="g2">
+      <div class="iform">
+        <h3>معلوماتك</h3>
+        <div class="fg"><label>الاسم</label><input value="${u.name}" readonly></div>
+        <div class="fg"><label>البريد الإلكتروني</label><input value="${u.email}" readonly></div>
+        <div class="fg"><label>الهاتف</label><input value="${u.phone||'—'}" readonly></div>
+      </div>
+      <div class="iform">
+        <div class="fg"><label>المستوى</label>
+          <div style="display:flex;align-items:center;gap:8px">
+            <input value="${u.level||'—'}" readonly style="background:var(--cloud);flex:1">
+            <button class="btn btn-outline btn-sm" onclick="showLvChange()">✏️</button>
+          </div>
+        </div>
+        <div id="lvChangeBox" style="display:none;background:rgba(255,107,53,.08);border:1.5px solid rgba(255,107,53,.3);border-radius:12px;padding:16px;margin-bottom:16px">
+          <div style="font-size:12px;font-weight:800;color:var(--orange);margin-bottom:10px">اختر المستوى الصحيح:</div>
+          <div class="lv-grid">${Object.keys(LEVELS).map(l=>`<button type="button" class="lv-btn${u.level===l?' sel':''}" onclick="pickNewLv('${l}',this)">${l}</button>`).join('')}</div>
+          <input type="hidden" id="newLvVal" value="${u.level||''}">
+          <button class="btn btn-orange btn-sm" style="margin-top:12px;width:100%;justify-content:center" onclick="saveNewLv()">💾 حفظ المستوى</button>
+        </div>
+        <div class="fg"><label>الفصل</label>
+          <div style="display:flex;align-items:center;gap:8px">
+            <input value="${u.semester||'—'}" readonly style="background:var(--cloud);flex:1">
+            <button class="btn btn-outline btn-sm" onclick="showSmChange()">✏️</button>
+          </div>
+        </div>
+        <div id="smChangeBox" style="display:none;background:rgba(255,107,53,.08);border:1.5px solid rgba(255,107,53,.3);border-radius:12px;padding:16px;margin-bottom:16px">
+          <div style="font-size:12px;font-weight:800;color:var(--orange);margin-bottom:10px">اختر الفصل الصحيح:</div>
+          <div class="lv-grid">${(LEVELS[u.level]?.sems||[]).map(s=>`<button type="button" class="lv-btn${u.semester===s?' sel':''}" onclick="pickNewSm('${s}',this)">${s}</button>`).join('')}</div>
+          <input type="hidden" id="newSmVal" value="${u.semester||''}">
+          <button class="btn btn-orange btn-sm" style="margin-top:12px;width:100%;justify-content:center" onclick="saveNewSm()">💾 حفظ الفصل</button>
+        </div>
+        <div class="fg"><label>التخصص</label>
+          <div style="display:flex;align-items:center;gap:8px">
+            <input value="${u.spec||'—'}" readonly style="background:var(--cloud);flex:1">
+            <button class="btn btn-outline btn-sm" onclick="showSpecChange()">✏️</button>
+          </div>
+        </div>
+        <div id="specChangeBox" style="display:none;background:rgba(255,107,53,.08);border:1.5px solid rgba(255,107,53,.3);border-radius:12px;padding:16px">
+          <div style="font-size:12px;font-weight:800;color:var(--orange);margin-bottom:10px">اختر التخصص الصحيح:</div>
+          <div class="lv-grid" id="specChangeGrid">
+            <button type="button" class="lv-btn${u.spec==='BA'?' sel':''}" onclick="pickNewSpec('BA',this)">BA</button>
+            <button type="button" class="lv-btn${u.spec==='FC'?' sel':''}" onclick="pickNewSpec('FC',this)">FC</button>
+            <button type="button" class="lv-btn${u.spec==='GRH'?' sel':''}" onclick="pickNewSpec('GRH',this)">GRH</button>
+          </div>
+          <input type="hidden" id="newSpecVal" value="${u.spec||''}">
+          <button class="btn btn-orange btn-sm" style="margin-top:12px;width:100%;justify-content:center" onclick="saveNewSpec()">💾 حفظ التخصص</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-danger" style="width:100%;justify-content:center;margin-top:18px" onclick="doLogout()">تسجيل الخروج</button>`;
+}
+function showLvChange(){ const b=document.getElementById('lvChangeBox'); b.style.display=b.style.display==='none'?'block':'none'; document.getElementById('smChangeBox').style.display='none'; }
+function showSmChange(){ const b=document.getElementById('smChangeBox'); b.style.display=b.style.display==='none'?'block':'none'; document.getElementById('lvChangeBox').style.display='none'; }
+function showSpecChange(){ const b=document.getElementById('specChangeBox'); b.style.display=b.style.display==='none'?'block':'none'; }
+function pickNewLv(v,el){ document.querySelectorAll('#lvChangeBox .lv-btn').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); document.getElementById('newLvVal').value=v; }
+function pickNewSm(v,el){ document.querySelectorAll('#smChangeBox .lv-btn').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); document.getElementById('newSmVal').value=v; }
+function pickNewSpec(v,el){ document.querySelectorAll('#specChangeGrid .lv-btn').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); document.getElementById('newSpecVal').value=v; }
+async function saveNewLv(){
+  const v=document.getElementById('newLvVal').value;
+  if(!v) return toast('يرجى اختيار المستوى','e');
+  if(v===CU.level) return toast('هذا هو مستواك الحالي','e');
+  ld('جاري الحفظ...'); try{ await fupd('users',CU.id,{level:v}); CU.level=v; buildSidebar(); toast('تم تغيير المستوى إلى '+v,'s'); nav('studentProfile'); }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+async function saveNewSm(){
+  const v=document.getElementById('newSmVal').value;
+  if(!v) return toast('يرجى اختيار الفصل','e');
+  if(v===CU.semester) return toast('هذا هو فصلك الحالي','e');
+  ld('جاري الحفظ...'); try{ await fupd('users',CU.id,{semester:v}); CU.semester=v; buildSidebar(); toast('تم تغيير الفصل إلى '+v,'s'); nav('studentProfile'); }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+async function saveNewSpec(){
+  const v=document.getElementById('newSpecVal').value;
+  if(!v) return toast('يرجى اختيار التخصص','e');
+  if(v===CU.spec) return toast('هذا هو تخصصك الحالي','e');
+  ld('جاري الحفظ...'); try{ await fupd('users',CU.id,{spec:v}); CU.spec=v; toast('تم تغيير التخصص إلى '+v,'s'); nav('studentProfile'); }catch(e){ toast('فشل: '+e.message,'e'); } uld();
+}
+
+// ══════════════════════════════════════════
+//  IMAGE VIEWER
+// ══════════════════════════════════════════
+function openIV(i){ _ivIdx=i; showIV(); document.getElementById('iv').classList.add('on'); }
+function closeIV(){ document.getElementById('iv').classList.remove('on'); }
+function ivNav(d){ _ivIdx=(_ivIdx+d+_ivImgs.length)%_ivImgs.length; showIV(); }
+function showIV(){ const r=_ivImgs[_ivIdx]; if(!r) return; document.getElementById('ivImg').src=r.url; document.getElementById('ivCap').textContent=r.title; }
+
+// ══════════════════════════════════════════
+//  BOOT
+// ══════════════════════════════════════════
+async function doOwnerSetup(){
+  const name=document.getElementById('setName').value.trim();
+  const email=document.getElementById('setEmail').value.trim();
+  const pass=document.getElementById('setPass').value;
+  const pass2=document.getElementById('setPass2').value;
+  if(!name||!email||!pass) return toast('يرجى ملء جميع الحقول','e');
+  if(pass.length<8) return toast('كلمة المرور يجب أن تكون 8 أحرف على الأقل','e');
+  if(pass!==pass2) return toast('كلمتا المرور غير متطابقتين','e');
+  ld('جاري إنشاء حساب المالك...');
+  try{
+    const ownerData={id:'owner',name,email,pass,role:'owner',status:'approved',phone:'',level:'',semester:'',createdAt:Date.now()};
+    await fset('users','owner',ownerData);
+    CU=ownerData;
+    closeM('mSetup'); uld();
+    toast('تم إنشاء حساب المالك بنجاح — احتفظ ببياناتك جيداً 🔐','s');
+    initApp();
+  }catch(e){ uld(); toast('فشل: '+e.message,'e'); }
+}
+
+(async()=>{
+  ld('جاري تهيئة المنصة...');
+  try{
+    const od=await getDoc(doc(db,col('users'),'owner'));
+    uld();
+    if(!od.exists()) openM('mSetup'); // أول تشغيل: المالك يضع بريده وكلمة مروره بنفسه، لا بيانات افتراضية في الكود
+  }catch(e){
+    uld();
+    const w=document.createElement('div');
+    w.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e5484d;color:#fff;padding:13px 22px;border-radius:11px;font-size:12px;z-index:9999;text-align:center;line-height:1.7';
+    w.innerHTML='⚠️ خطأ في الاتصال بـ Firebase<br><small>'+e.message+'</small>';
+    document.body.appendChild(w);
+  }
+})();
+
+// ══════════════════════════════════════════
+//  PWA: تسجيل service worker + زر التثبيت
+// ══════════════════════════════════════════
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+let _deferredInstall=null;
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault(); _deferredInstall=e;
+  const b=document.getElementById('installBtn'); if(b) b.style.display='inline-flex';
+});
+async function installApp(){
+  if(!_deferredInstall) return toast('لتثبيت التطبيق من الآيفون: اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية"','i');
+  _deferredInstall.prompt();
+  await _deferredInstall.userChoice;
+  _deferredInstall=null;
+  document.getElementById('installBtn').style.display='none';
+}
+window.addEventListener('appinstalled',()=>{ toast('تم تثبيت التطبيق بنجاح 🎉','s'); const b=document.getElementById('installBtn'); if(b) b.style.display='none'; });
+
+Object.assign(window,{
+  openM,closeM,sw,doLogin,doRegister,doLogout,forceDownload,
+  pickLv,pickSm,pickSpec,nav,toggleLaunch,saveOwnerCreds,
+  showSpecChange,pickNewSpec,saveNewSpec,
+  showLvChange,showSmChange,pickNewLv,pickNewSm,saveNewLv,saveNewSm,
+  delStudent,filtStu:()=>{},
+  showSubForm,updSmOpts,addSub,delSub,filtSub,
+  showResForm,pickType,prevVid,addRes,delRes,filtRes,
+  showAnnForm,addAnn,delAnn,
+  openIV,closeIV,ivNav,
+  toggleSB,closeSB,
+  doOwnerSetup,installApp,
+  showAdminForm,addAdmin,delAdmin
+});
+</script>
+</body>
+</html>
